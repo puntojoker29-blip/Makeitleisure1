@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login/Register Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            margin: 5px;
+            padding: 8px;
+        }
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+        }
+        #dashboard {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>My Website</h1>
+
+<div id="auth">
+    <h2>Register</h2>
+    <input type="text" id="regUser" placeholder="Username"><br>
+    <input type="password" id="regPass" placeholder="Password"><br>
+    <button onclick="register()">Register</button>
+
+    <h2>Login</h2>
+    <input type="text" id="logUser" placeholder="Username"><br>
+    <input type="password" id="logPass" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+</div>
+
+<div id="dashboard">
+    <h2>Welcome, <span id="userDisplay"></span> 🎉</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+function register() {
+    let user = document.getElementById("regUser").value;
+    let pass = document.getElementById("regPass").value;
+
+    if(user && pass) {
+        localStorage.setItem(user, pass);
+        alert("Registered successfully!");
+    } else {
+        alert("Please fill all fields");
+    }
+}
+
+function login() {
+    let user = document.getElementById("logUser").value;
+    let pass = document.getElementById("logPass").value;
+
+    let storedPass = localStorage.getItem(user);
+
+    if(storedPass === pass) {
+        document.getElementById("auth").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+        document.getElementById("userDisplay").innerText = user;
+    } else {
+        alert("Invalid login");
+    }
+}
+
+function logout() {
+    document.getElementById("auth").style.display = "block";
+    document.getElementById("dashboard").style.display = "none";
+}
+</script>
+
+</body>
+</html>
